@@ -1,11 +1,12 @@
 {
   "name": "simpleos",
-  "version": "0.4.0",
-  "description": "Friendly Windows photo desktop",
+  "version": "0.5.0",
+  "author": "Ryan",
+  "description": "SimpleOS family desktop",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis",
+    "dist": "electron-builder --win nsis --publish never",
     "release": "electron-builder --win nsis --publish always"
   },
   "devDependencies": {
@@ -18,9 +19,6 @@
   "build": {
     "appId": "org.simpleos.desktop",
     "productName": "SimpleOS",
-    "directories": {
-      "output": "dist"
-    },
     "files": [
       "main.js",
       "preload.js",
@@ -32,8 +30,7 @@
     },
     "nsis": {
       "oneClick": false,
-      "perMachine": false,
-      "allowToChangeInstallationDirectory": true
+      "perMachine": false
     },
     "publish": [
       {
