@@ -32,12 +32,13 @@
       "oneClick": false,
       "perMachine": false
     },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "slothsrule-dotcom",
-        "repo": "simpleos"
-      }
-    ]
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "slothsrule-dotcom",
+      "repo": "simpleos",
+      "releaseType": "release"
+    }
+  ]
   }
 }
