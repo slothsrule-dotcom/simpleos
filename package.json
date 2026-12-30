@@ -26,7 +26,6 @@
       "package.json"
     ],
     "win": {
-      "target": "nsis",
       "include": "build/installer.nsh"
     },
     "nsis": {
