@@ -1,6 +1,6 @@
 {
   "name": "simpleos",
-  "version": "0.8.4",
+  "version": "0.8.6",
   "author": "Ryan",
   "description": "SimpleOS family desktop",
   "main": "main.js",
