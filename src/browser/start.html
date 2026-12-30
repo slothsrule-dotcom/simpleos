@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimpleBrowse</title>
+  <link rel="stylesheet" href="start.css">
+</head>
+<body>
+  <main class="start-page">
+    <header class="welcome">
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <span>SimpleBrowse</span>
+      </div>
+
+      <div class="welcome-copy">
+        <p class="eyebrow">A SIMPLER WAY TO EXPLORE</p>
+        <h1 id="greeting">Welcome.</h1>
+        <p class="subtitle">Where would you like to go today?</p>
+      </div>
+
+      <div class="date-card">
+        <span id="day"></span>
+        <strong id="date"></strong>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <form id="search-form">
+        <span class="search-icon">⌕</span>
+        <input
+          id="search"
+          type="text"
+          placeholder="Search the internet or enter a website..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search the internet"
+        >
+        <button type="submit">Search</button>
+      </form>
+      <p class="search-hint">Search the web with Google</p>
+    </section>
+
+    <section class="favorites-section">
+      <div class="section-heading">
+        <div>
+          <h2>Your favorite places</h2>
+          <p>Quick access to websites you might enjoy.</p>
+        </div>
+      </div>
+
+      <div class="favorites-grid">
+        <a class="favorite-card" href="https://www.youtube.com">
+          <span class="favorite-icon video">▶</span>
+          <span class="favorite-name">YouTube</span>
+          <span class="favorite-description">Videos and entertainment</span>
+        </a>
+
+        <a class="favorite-card" href="https://www.wikipedia.org">
+          <span class="favorite-icon reading">W</span>
+          <span class="favorite-name">Wikipedia</span>
+          <span class="favorite-description">Explore and learn</span>
+        </a>
+
+        <a class="favorite-card" href="https://www.weather.com">
+          <span class="favorite-icon weather">☀</span>
+          <span class="favorite-name">Weather</span>
+          <span class="favorite-description">Check the forecast</span>
+        </a>
+
+        <a class="favorite-card" href="https://www.amazon.com">
+          <span class="favorite-icon shopping">◇</span>
+          <span class="favorite-name">Shopping</span>
+          <span class="favorite-description">Browse online stores</span>
+        </a>
+
+        <a class="favorite-card" href="https://outlook.live.com">
+          <span class="favorite-icon email">✉</span>
+          <span class="favorite-name">Outlook</span>
+          <span class="favorite-description">Check your email</span>
+        </a>
+
+        <a class="favorite-card" href="https://www.britannica.com">
+          <span class="favorite-icon explore">✧</span>
+          <span class="favorite-name">Britannica</span>
+          <span class="favorite-description">Discover something new</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="start-footer">
+      <span>SimpleBrowse</span>
+      <span>Made to make the internet simpler.</span>
+    </footer>
+  </main>
+
+  <script src="start.js"></script>
+</body>
+</html>
