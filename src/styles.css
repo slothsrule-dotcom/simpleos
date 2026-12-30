@@ -1,3 +1,192 @@
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#203952;background:#dceaf6}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #1687d5}[hidden]{display:none!important}#wall{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#9cc5e7,#e1f0fb,#b6d2ef);background-size:cover;background-position:center}body.mint #wall{background:linear-gradient(135deg,#a4dfc6,#e2f8e9,#afd9d0)}body.sunset #wall{background:linear-gradient(135deg,#f4b6a0,#ffe9d8,#b6c9e8)}body.custom #wall{background-image:var(--wall)}header{height:68px;display:flex;justify-content:space-between;align-items:center;padding:0 4%;background:#ffffffaa;backdrop-filter:blur(16px);font-size:21px}header b{color:#1766a5}#home{max-width:1050px;margin:auto;padding:30px 25px 90px}.hero{margin:12px 0 30px}.hero small{font-weight:700;letter-spacing:2px;color:#35648a}h1{font-size:clamp(36px,5vw,60px);margin:8px 0;letter-spacing:-2px}.hero p{font-size:18px;color:#526b80}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.grid button{min-height:170px;text-align:left;border:1px solid white;background:#ffffffe5;border-radius:20px;padding:24px;font-size:38px;box-shadow:0 10px 25px #234e6c24}.grid button:hover{background:white;transform:translateY(-2px)}.grid b,.grid small{display:block}.grid b{font-size:23px;margin-top:10px}.grid small{font-size:14px;color:#667d92;margin-top:5px}footer{position:fixed;bottom:0;left:0;right:0;height:60px;background:#f9fcfff0;display:flex;align-items:center;gap:10px;padding:0 20px;z-index:5;border-top:1px solid white}footer button{border:0;background:transparent;padding:12px;border-radius:10px;color:#2b526e}#start{background:#dbefff;font-weight:700}#time{margin-left:auto}#panel{position:absolute;top:80px;bottom:75px;left:5%;right:5%;background:#fafcfffa;border:1px solid white;border-radius:18px;overflow:auto;box-shadow:0 20px 60px #16395c45}.panelhead{display:flex;gap:20px;align-items:center;background:#e8f2fc;padding:10px 20px;position:sticky;top:0}.panelhead h2{margin:0}.panelhead button,.action{border:1px solid #bdd3e7;border-radius:10px;padding:11px 16px;background:white;color:#24537b}#content{padding:25px}.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.row button{border:1px solid #bfd3e7;border-radius:10px;padding:11px 15px;background:white}.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:20px}.files button{border:1px solid #d7e5f3;border-radius:12px;padding:14px;background:white;text-align:left;overflow-wrap:anywhere}.files span{font-size:25px;margin-right:7px}#browser{position:absolute;top:68px;left:0;right:0;height:94px;background:#f9fbff;padding:5px 14px;z-index:2}.tabs,.tools,#marks{display:flex;align-items:center;gap:6px;overflow:hidden;height:30px}.tabs button,.tools button,#marks button{border:1px solid #d2e2ef;background:white;border-radius:8px;padding:5px 12px;font-size:14px}.tabs #tabstrip{display:flex;gap:5px;overflow-x:auto;flex:1}.tab{display:flex;background:#e8f1fa;border-radius:9px;min-width:110px;max-width:210px}.tab.active{background:#cde5ff}.tab button{background:transparent;border:0;overflow:hidden;text-overflow:ellipsis}.tools input{flex:1;min-width:80px;border:1px solid #b7cfe6;border-radius:8px;padding:6px 12px}#marks button{font-size:11px;padding:3px 8px}body.large .grid b{font-size:29px}body.large #content{font-size:120%}@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.grid button{min-height:140px}}
-.recommended{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:16px 0 25px}.recentitem{border:1px solid #d2e2ef;background:white;border-radius:12px;padding:10px;text-align:left;min-width:0;overflow-wrap:anywhere}.preview{height:90px;display:grid;place-items:center;background:#eef5fb;border-radius:8px;font-size:32px;margin-bottom:8px}.preview img{width:100%;height:100%;object-fit:contain}.filethumb{height:58px;width:70px;object-fit:cover;border-radius:7px}.files button{min-height:85px;display:flex;align-items:center;gap:9px}.files button span:last-child{overflow-wrap:anywhere}.settingscard{background:white;border:1px solid #d8e5f0;border-radius:16px;padding:20px;margin:16px 0;max-width:760px}.settingscard h3{margin:0 0 7px}.settingscard p{color:#63788a;margin:0 0 15px}.tools{gap:4px}.tools button{padding:4px 9px}.tools input{max-width:780px;margin:auto}.tab{max-width:170px;min-width:90px}.tabs{gap:4px}
-#install-update{background:#1766a5;color:white;font-weight:700}#later-update{background:#f0f5fa}.settingscard button{min-height:48px}button:focus-visible{outline:3px solid #0b74bd;outline-offset:2px}
+* { box-sizing: border-box; }
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172b43;
+  background: #eaf2fa;
+  font-synthesis: none;
+  --ink: #172b43;
+  --muted: #64788e;
+  --blue: #2878c7;
+  --line: rgba(119, 151, 183, .2);
+  --glass: rgba(250, 253, 255, .82);
+}
+body { margin: 0; min-width: 680px; min-height: 100vh; overflow: hidden; background: #dce9f5; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #2589dc; outline-offset: 3px; }
+[hidden] { display: none !important; }
+#wall {
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(255,255,255,.9), transparent 26%),
+    radial-gradient(ellipse at 14% 75%, rgba(183,215,237,.8), transparent 34%),
+    linear-gradient(135deg, #dcecf8 0%, #edf5fb 45%, #c6dced 100%);
+  background-size: cover; background-position: center;
+}
+body.mint #wall { background: linear-gradient(135deg,#d8f1e5,#effaf3 50%,#b8dfd3); }
+body.sunset #wall { background: linear-gradient(135deg,#f6d5c8,#fff1e5 50%,#c8d9ef); }
+body.custom #wall { background-image: var(--wall); }
+.topbar {
+  height: 68px; display:flex; align-items:center; justify-content:space-between;
+  padding: 0 5.2%; background:rgba(255,255,255,.42); border-bottom:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(18px);
+}
+.brand { display:flex; align-items:center; gap:11px; font-size:18px; font-weight:750; letter-spacing:-.3px; color:#1d4f7d; }
+.brand-mark { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:#2878c7; color:white; }
+.brand-mark svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; }
+.topbar-note { color:#6d8297; font-size:13px; letter-spacing:.2px; }
+#home { width:min(1080px, 88vw); max-height:calc(100vh - 130px); overflow-y:auto; margin:0 auto; padding:38px 18px 100px; }
+.hero { min-height:190px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; padding:25px 38px; border:1px solid rgba(255,255,255,.8); border-radius:25px; background:linear-gradient(110deg,rgba(255,255,255,.78),rgba(235,246,255,.46)); box-shadow:0 16px 45px rgba(57,91,124,.08); }
+.hero-copy { position:relative; z-index:2; }
+.eyebrow { margin:0 0 12px; color:#3976a8; font-size:11px; font-weight:800; letter-spacing:2.2px; }
+.hero h1 { margin:0; color:#183b5b; font-size:clamp(38px,5vw,56px); line-height:1.05; letter-spacing:-2.5px; }
+.hero-subtitle { margin:12px 0 0; color:#647c92; font-size:18px; }
+.hero-orb { position:absolute; right:5%; top:0; width:260px; height:190px; overflow:hidden; opacity:.8; }
+.orb-sun { position:absolute; width:76px; height:76px; border-radius:50%; background:#f7dca6; right:65px; top:22px; box-shadow:0 0 45px #f7dca688; }
+.orb-hill { position:absolute; bottom:-80px; width:260px; height:180px; border-radius:50% 50% 0 0; transform:rotate(-12deg); }
+.hill-one { right:25px; background:linear-gradient(135deg,#9fc8d4,#6e9eb8); }
+.hill-two { right:-100px; bottom:-103px; background:linear-gradient(135deg,#c4dbe0,#8db5c9); }
+.apps-section { padding:30px 4px 0; }
+.section-heading { display:flex; align-items:end; justify-content:space-between; margin:0 0 16px; }
+.section-heading h2 { margin:0; font-size:23px; letter-spacing:-.5px; color:#203f5b; }
+.section-heading p { margin:5px 0 0; font-size:14px; color:#71869a; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.app-tile {
+  min-height:116px; display:flex; align-items:center; gap:16px; position:relative; text-align:left;
+  padding:19px 20px; border:1px solid rgba(255,255,255,.95); border-radius:18px;
+  background:rgba(255,255,255,.76); box-shadow:0 8px 24px rgba(39,75,107,.07);
+  color:var(--ink); transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.app-tile:hover { transform:translateY(-3px); background:rgba(255,255,255,.96); box-shadow:0 14px 30px rgba(39,75,107,.13); }
+.app-tile:active { transform:translateY(-1px) scale(.99); }
+.app-icon { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; border-radius:16px; background:#e5f1fc; color:#317cba; }
+.app-icon svg { width:27px; height:27px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.tile-photos .app-icon { color:#258b82; background:#e1f4ef; }
+.tile-import .app-icon { color:#b47b37; background:#fbf0dc; }
+.tile-browser .app-icon { color:#477bc1; background:#e8edfc; }
+.tile-email .app-icon { color:#a66d9e; background:#f5eafa; }
+.tile-settings .app-icon { color:#687b91; background:#eaf0f5; }
+.tile-copy { min-width:0; display:flex; flex-direction:column; gap:5px; }
+.tile-copy b { font-size:17px; font-weight:700; }
+.tile-copy small { font-size:12px; color:#74879a; line-height:1.35; }
+.tile-arrow { margin-left:auto; align-self:flex-start; color:#91a6b8; font-size:17px; opacity:0; transition:opacity .18s; }
+.app-tile:hover .tile-arrow { opacity:1; }
+.taskbar {
+  position:fixed; z-index:5; left:0; right:0; bottom:0; height:68px;
+  display:flex; align-items:center; justify-content:space-between; padding:0 24px;
+  background:rgba(248,252,255,.78); border-top:1px solid rgba(255,255,255,.9);
+  box-shadow:0 -8px 30px rgba(41,72,101,.08); backdrop-filter:blur(24px);
+}
+.taskbar-left,.taskbar-right { display:flex; align-items:center; gap:8px; height:100%; }
+.taskbar-start,.taskbar-app,.tray-button {
+  border:0; color:#294d6d; background:transparent; border-radius:13px; min-height:44px;
+  display:flex; align-items:center; justify-content:center; transition:background .15s ease;
+}
+.taskbar-start { gap:9px; padding:0 14px; font-size:13px; font-weight:750; }
+.start-symbol { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; background:#2878c7; color:white; font-size:17px; }
+.taskbar-app { width:44px; }
+.taskbar-app svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.taskbar-start:hover,.taskbar-app:hover,.tray-button:hover { background:rgba(209,229,246,.7); }
+.taskbar-divider { width:1px; height:28px; background:#cbd9e5; margin:0 5px; }
+.tray-button { gap:8px; padding:0 12px; font-size:12px; font-weight:650; }
+.tray-icon { display:grid; place-items:center; width:22px; height:22px; }
+.tray-icon svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.tray-button.is-connected { color:#216c56; }
+.timeanddate { display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:2px; min-width:110px; padding:0 8px; color:#344f68; font-size:12px; font-variant-numeric:tabular-nums; }
+#time { font-weight:700; font-size:13px; }
+#clock { color:#71869a; font-size:11px; }
+.wifi-panel {
+  position:fixed; right:22px; bottom:80px; width:min(410px,calc(100vw - 30px));
+  max-height:min(620px,calc(100vh - 105px)); display:flex; flex-direction:column;
+  padding:22px; background:rgba(252,254,255,.97); backdrop-filter:blur(25px);
+  border:1px solid #d9e6f1; border-radius:20px; box-shadow:0 18px 55px rgba(26,54,81,.2);
+  z-index:1000; color:#1b3047;
+}
+.wifi-panel[hidden] { display:none !important; }
+.wifi-panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex:0 0 auto; }
+.wifi-panel-head h2 { margin:0 0 5px; font-size:25px; }
+.wifi-eyebrow { margin:0 0 6px; color:#66829a; font-size:10px; font-weight:800; letter-spacing:1.4px; }
+#wifiStatus { margin:0 0 16px; color:#5e7489; font-size:14px; }
+#wifiClose { border:0; background:#edf4fa; border-radius:10px; font-size:23px; line-height:1; min-width:38px; min-height:38px; color:#4d6880; }
+#wifiRefresh { flex:0 0 auto; width:100%; min-height:44px; border:0; border-radius:11px; background:#e4f0fb; color:#245f91; font-weight:700; }
+#wifiRefresh:hover { background:#d6e9fa; }
+#wifiNetworks { margin-top:12px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; overscroll-behavior:contain; min-height:60px; max-height:360px; padding-right:4px; }
+.wifi-message { color:#718499; padding:12px 4px; margin:0; font-size:13px; }
+.wifi-network { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border:1px solid #dce7f0; border-radius:12px; background:#fff; }
+.wifi-network-info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.wifi-network-info strong { overflow-wrap:anywhere; font-size:14px; }
+.wifi-network-info span { color:#7a8da0; font-size:11px; }
+.wifi-connect { flex:0 0 auto; border:1px solid #c5d9e9; border-radius:9px; padding:9px 12px; background:#f1f7fc; color:#245d89; font-weight:650; }
+.wifi-connect:disabled { opacity:.65; cursor:default; }
+#panel { position:absolute; top:82px; bottom:84px; left:5%; right:5%; background:#fbfdff; border:1px solid white; border-radius:20px; overflow:auto; box-shadow:0 20px 60px rgba(22,57,92,.2); }
+.panelhead { display:flex; gap:20px; align-items:center; background:#edf5fc; padding:13px 20px; position:sticky; top:0; z-index:2; border-bottom:1px solid #dce8f2; }
+.panelhead h2 { margin:0; font-size:21px; }
+.panelhead button,.action { border:1px solid #cbddeb; border-radius:10px; padding:10px 15px; background:white; color:#24537b; }
+#content { padding:25px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+.row button { border:1px solid #cbddeb; border-radius:10px; padding:11px 15px; background:white; }
+.files { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; margin-top:20px; }
+.files button { border:1px solid #d7e5f3; border-radius:12px; padding:14px; background:white; text-align:left; overflow-wrap:anywhere; min-height:85px; display:flex; align-items:center; gap:9px; }
+.files span { font-size:25px; margin-right:7px; }
+.files button span:last-child { overflow-wrap:anywhere; }
+#browser { position:absolute; top:68px; left:0; right:0; height:94px; background:#f9fbff; padding:5px 14px; z-index:2; }
+.tabs,.tools,#marks { display:flex; align-items:center; gap:6px; overflow:hidden; height:30px; }
+.tabs { gap:4px; }
+.tools { gap:4px; }
+.tabs button,.tools button,#marks button { border:1px solid #d2e2ef; background:white; border-radius:8px; padding:5px 12px; font-size:14px; }
+.tools button { padding:4px 9px; }
+.tabs #tabstrip { display:flex; gap:5px; overflow-x:auto; flex:1; }
+.tab { display:flex; background:#e8f1fa; border-radius:9px; min-width:90px; max-width:170px; }
+.tab.active { background:#cde5ff; }
+.tab button { background:transparent; border:0; overflow:hidden; text-overflow:ellipsis; }
+.tools input { flex:1; min-width:80px; max-width:780px; margin:auto; border:1px solid #b7cfe6; border-radius:8px; padding:6px 12px; }
+#marks button { font-size:11px; padding:3px 8px; }
+body.large .grid b,.large .tile-copy b { font-size:20px; }
+body.large #content { font-size:120%; }
+.recommended { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px 0 25px; }
+.recentitem { border:1px solid #d2e2ef; background:white; border-radius:12px; padding:10px; text-align:left; min-width:0; overflow-wrap:anywhere; }
+.preview { height:90px; display:grid; place-items:center; background:#eef5fb; border-radius:8px; font-size:32px; margin-bottom:8px; }
+.preview img { width:100%; height:100%; object-fit:contain; }
+.filethumb { height:58px; width:70px; object-fit:cover; border-radius:7px; }
+.settingscard { background:white; border:1px solid #d8e5f0; border-radius:16px; padding:20px; margin:16px 0; max-width:760px; }
+.settingscard h3 { margin:0 0 7px; }
+.settingscard p { color:#63788a; margin:0 0 15px; }
+.settingscard button { min-height:48px; }
+#install-update { background:#1766a5; color:white; font-weight:700; }
+#later-update { background:#f0f5fa; }
+.wifi-password-overlay { position:fixed; inset:0; z-index:10000; background:rgba(15,35,55,.4); display:grid; place-items:center; padding:20px; }
+.wifi-password-dialog { width:min(420px,100%); background:white; padding:28px; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+.wifi-password-dialog h2 { margin-top:0; }
+.wifi-password-dialog input { width:100%; padding:14px; border:1px solid #bdd3e7; border-radius:10px; margin:12px 0; font-size:17px; }
+.wifi-password-actions { display:flex; justify-content:flex-end; gap:10px; }
+.wifi-password-actions button { padding:12px 18px; border:1px solid #bdd3e7; border-radius:10px; background:#e8f2fc; }
+@media (max-width:850px) {
+  #home { width:94vw; padding-left:8px; padding-right:8px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero { min-height:165px; }
+  .hero-orb { right:-50px; opacity:.55; }
+  .topbar-note { display:none; }
+}
+@media (max-width:680px) {
+  body { min-width:0; }
+  .taskbar { padding:0 8px; }
+  .taskbar-start { padding:0 8px; }
+  .taskbar-start span:last-child,.taskbar-divider,.tray-button #wifiLabel { display:none; }
+  .taskbar-app { width:36px; }
+  .timeanddate { min-width:80px; }
+  .hero { padding:22px; }
+  .hero-orb { display:none; }
+  .grid { grid-template-columns:1fr; }
+  .app-tile { min-height:88px; }
+}
+
+#browser .tab-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 29px;
+  padding: 0;
+  line-height: 1;
+  font-size: 17px;
+  flex: 0 0 30px;
+}

@@ -1,1 +1,178 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SimpleOS</title><link rel="stylesheet" href="styles.css"></head><body><div id="wall"></div><header><b>▦ SimpleOS</b><span id="clock"></span></header><main id="home"><div class="hero"><small>YOUR COMPUTER, MADE SIMPLE</small><h1>Welcome home! 🦥</h1><p>Everything you need, right where you expect it.</p></div><div class="grid"><button data-page="files">📁<b>My Files</b><small>Browse your folders</small></button><button data-page="photos">🖼️<b>My Photos</b><small>See your pictures</small></button><button data-page="import">💾<b>Import Photos</b><small>From an SD card</small></button><button data-page="browser">🌐<b>Internet</b><small>Browse websites</small></button><button data-page="email">✉️<b>Email</b><small>Yahoo Mail</small></button><button data-page="settings">⚙️<b>Personalize</b><small>Make it yours</small></button></div></main><section id="panel" hidden><div class="panelhead"><button id="panel-home">⌂ Home</button><h2 id="title"></h2></div><div id="content"></div></section><nav id="browser" hidden><div class="tabs"><button id="browser-home">⌂ Home</button><div id="tabstrip"></div><button id="newtab">＋</button></div><div class="tools"><button id="back">‹</button><button id="forward">›</button><button id="refresh">↻</button><input id="address" aria-label="Address or search" placeholder="Search or enter a website"><button id="go">Go</button><button id="save">☆</button></div><div id="marks"></div></nav><footer><button id="start">▦ SimpleOS</button><button data-page="files">📁 Files</button><button data-page="browser">🌐 Browser</button><button data-page="photos">🖼 Photos</button><span id="time"></span></footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf2fa">
+  <title>SimpleOS</title>
+  <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="browser/browser.css">
+</head>
+<body>
+  <div id="wall" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+      </span>
+      <span>SimpleOS</span>
+    </div>
+    <div class="topbar-note">A simpler way to use your computer</div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR COMPUTER, MADE SIMPLE</p>
+        <h1>Good day.</h1>
+        <p class="hero-subtitle">What would you like to do?</p>
+      </div>
+      <div class="hero-orb" aria-hidden="true">
+        <div class="orb-sun"></div><div class="orb-hill hill-one"></div><div class="orb-hill hill-two"></div>
+      </div>
+    </section>
+
+    <section class="apps-section" aria-label="Your apps">
+      <div class="section-heading">
+        <div><h2>Your apps</h2><p>Everything you need, right here.</p></div>
+      </div>
+      <div class="grid">
+        <button class="app-tile tile-files" data-page="files">
+          <span class="app-icon"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h18"/></svg></span>
+          <span class="tile-copy"><b>My Files</b><small>Browse your folders</small></span><span class="tile-arrow">↗</span>
+        </button>
+        <button class="app-tile tile-photos" data-page="photos">
+          <span class="app-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
+          <span class="tile-copy"><b>My Photos</b><small>See your pictures</small></span><span class="tile-arrow">↗</span>
+        </button>
+        <button class="app-tile tile-import" data-page="import">
+          <span class="app-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></span>
+          <span class="tile-copy"><b>Import Photos</b><small>Bring in pictures from a card</small></span><span class="tile-arrow">↗</span>
+        </button>
+        <button class="app-tile tile-browser" data-page="browser">
+          <span class="app-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+          <span class="tile-copy"><b>Internet</b><small>Browse websites</small></span><span class="tile-arrow">↗</span>
+        </button>
+        <button class="app-tile tile-email" data-page="email">
+          <span class="app-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+          <span class="tile-copy"><b>Email</b><small>Check your messages</small></span><span class="tile-arrow">↗</span>
+        </button>
+        <button class="app-tile tile-settings" data-page="settings">
+          <span class="app-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2z"/></svg></span>
+          <span class="tile-copy"><b>Personalize</b><small>Make SimpleOS yours</small></span><span class="tile-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <section id="panel" hidden>
+    <div class="panelhead"><button id="panel-home" class="back-home">← Home</button><h2 id="title"></h2></div>
+    <div id="content"></div>
+  </section>
+
+
+<nav id="browser" class="simple-browser" hidden aria-label="SimpleBrowse">
+
+  <!-- Tab bar -->
+  <div class="browser-tabs">
+    <button id="browser-home" class="browser-home" title="Home">
+      <span>⌂</span>
+    </button>
+
+    <div id="tabstrip" class="browser-tabstrip"></div>
+
+    <button id="newtab" class="browser-newtab" title="New tab">
+      +
+    </button>
+  </div>
+
+  <!-- Navigation toolbar -->
+  <div class="browser-toolbar">
+
+    <div class="browser-navigation">
+      <button id="back" title="Go back">←</button>
+      <button id="forward" title="Go forward">→</button>
+      <button id="refresh" title="Refresh">↻</button>
+    </div>
+
+    <div class="browser-address-wrap">
+      <span class="browser-security-icon">⌕</span>
+      <input
+        id="address"
+        type="text"
+        placeholder="Search or enter a website address"
+        aria-label="Search or enter a website address"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button id="go" title="Go to website">Go</button>
+    </div>
+
+    <button id="save" class="browser-bookmark" title="Save bookmark">
+      ☆
+    </button>
+
+  </div>
+
+  <!-- Bookmarks -->
+  <div id="marks" class="browser-bookmarks"></div>
+
+</nav>
+<section id="browser-security" hidden aria-live="polite">
+  <div class="security-card">
+    <div class="security-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2 21 6v5c0 5.5-3.8 9.5-9 11-5.2-1.5-9-5.5-9-11V6z"/>
+        <path d="M12 7v6"/>
+        <circle cx="12" cy="16.5" r=".8"/>
+      </svg>
+    </div>
+
+    <p class="security-eyebrow">SIMPLEBROWSE SECURITY</p>
+    <h1>Navigation blocked</h1>
+
+    <p class="security-description">
+      SimpleBrowse stopped this address because it uses an
+      unsupported or unsafe URL type.
+    </p>
+
+    <div class="security-address">
+      <span>Blocked address</span>
+      <strong id="security-address"></strong>
+    </div>
+
+    <button id="security-return" type="button">
+      Return to previous page
+    </button>
+
+    <p class="security-footer">
+      <span>✓</span> Protected by SimpleBrowse
+    </p>
+  </div>
+</section>
+
+
+  <footer class="taskbar">
+    <div class="taskbar-left">
+      <button id="start" class="taskbar-start" aria-label="Home"><span class="start-symbol">▦</span><span>SimpleOS</span></button>
+      <span class="taskbar-divider"></span>
+      <button class="taskbar-app" data-page="files" aria-label="My Files" title="My Files"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h18"/></svg></button>
+      <button class="taskbar-app" data-page="browser" aria-label="Internet" title="Internet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></button>
+      <button class="taskbar-app" data-page="photos" aria-label="Photos" title="Photos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button>
+    </div>
+    <div class="taskbar-right">
+      <button id="wifiToggle" class="tray-button" aria-label="Checking Wi-Fi" title="Checking Wi-Fi"><span id="wifiIcon" class="tray-icon"><svg viewBox="0 0 24 24"><path d="M2.5 8.8a15 15 0 0 1 19 0"/><path d="M5.8 12.1a10 10 0 0 1 12.4 0"/><path d="M9.1 15.5a5 5 0 0 1 5.8 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></span><span id="wifiLabel">Checking</span></button>
+      <div class="timeanddate"><span id="time"></span><span id="clock"></span></div>
+    </div>
+    <section id="wifiPanel" class="wifi-panel" hidden aria-label="Wi-Fi settings">
+      <div class="wifi-panel-head"><div><p class="wifi-eyebrow">NETWORK & INTERNET</p><h2>Wi-Fi</h2><p id="wifiStatus">Checking connection...</p></div><button id="wifiClose" aria-label="Close Wi-Fi settings">×</button></div>
+      <button id="wifiRefresh" class="wifi-refresh">Scan for networks</button>
+      <div id="wifiNetworks" aria-live="polite"><p class="wifi-message">Open Wi-Fi to scan for nearby networks.</p></div>
+    </section>
+  </footer>
+
+  <script src="app.js"></script>
+<script src="browser/browser.js"></script>
+</body>
+</html>
