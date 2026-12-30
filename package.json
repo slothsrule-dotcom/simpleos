@@ -1,6 +1,6 @@
 {
   "name": "simpleos",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "author": "Ryan",
   "description": "SimpleOS family desktop",
   "main": "main.js",
@@ -26,18 +26,18 @@
       "package.json"
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "include": "build/installer.nsh"
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false
     },
     "publish": [
       {
         "provider": "github",
         "owner": "slothsrule-dotcom",
-        "repo": "simpleos",
-        "releaseType": "release"
+        "repo": "simpleos"
       }
     ]
   }
