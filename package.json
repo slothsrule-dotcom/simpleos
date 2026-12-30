@@ -25,13 +25,19 @@
       "src/**/*",
       "package.json"
     ],
-    "win": {
-      "include": "build/installer.nsh"
-    },
     "nsis": {
       "oneClick": false,
-      "perMachine": false
+      "perMachine": false,
+      "include": "build/installer.nsh"
     },
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "slothsrule-dotcom",
+      "repo": "simpleos"
+    }
+  ]
+},
     "publish": [
       {
         "provider": "github",
@@ -40,4 +46,3 @@
       }
     ]
   }
-}
